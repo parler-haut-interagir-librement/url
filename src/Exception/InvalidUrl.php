@@ -5,15 +5,23 @@ declare(strict_types=1);
 namespace Phil\Url\Exception;
 
 use InvalidArgumentException;
+use Phil\Url\ShownAddress;
 
 /**
  * A text that is not a web address, or an address that is not of the type it is given.
+ *
+ * The message may reach a log: an address refused is shown by its origin alone, `/…` standing for its user
+ * information, path, query and fragment, which often hold a secret or personal data — a password, a token, an e-mail
+ * address —, without control characters, and cut to 100 characters, as `ShownAddress` shows it.
  */
 final class InvalidUrl extends InvalidArgumentException implements UrlException
 {
+    /** The longest address a message shows, in characters. */
+    public const int SHOWN_LENGTH = ShownAddress::MAX_LENGTH;
+
     public static function notAUrl(string $text): self
     {
-        return new self(\sprintf('"%s" is not an http or https address.', mb_substr($text, 0, 100)));
+        return new self(\sprintf('"%s" is not an http or https address.', ShownAddress::of($text)));
     }
 
     public static function credentials(): self
@@ -38,7 +46,7 @@ final class InvalidUrl extends InvalidArgumentException implements UrlException
 
     public static function notOfType(string $url, string $type): self
     {
-        return new self(\sprintf('%s is not a %s address.', $url, $type));
+        return new self(\sprintf('%s is not a %s address.', ShownAddress::of($url), $type));
     }
 
     public static function serviceHost(string $host): self
@@ -58,6 +66,6 @@ final class InvalidUrl extends InvalidArgumentException implements UrlException
 
     public static function leavesService(string $reference, string $origin): self
     {
-        return new self(\sprintf('"%s" leaves the service at %s.', mb_substr($reference, 0, 100), $origin));
+        return new self(\sprintf('"%s" leaves the service at %s.', ShownAddress::of($reference), $origin));
     }
 }
