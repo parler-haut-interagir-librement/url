@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6e0d01e08443af1e057c68602f1301a32870bd9ae353f9c117624522eb8792d5 -->
+<!-- phil-dev source-sha256=012d1e5b7d017b8e6af823eddbffce7519d368c139b47e30372a60ad8c965137 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,15 @@ Tous les changements notables de `phil/url` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.0-alpha - 2026-12-15
 
-La prochaine version est la 0.1.6-alpha.
+### Ajouté
+
+- `Url::resolve()` : une adresse écrite par rapport à celle-ci — `images/affiche.jpg`, `/apropos`, `//cdn.example/a.js`
+  — résolue comme un navigateur résout un lien, puis lue comme `fromString()` lit une adresse ; une référence de plus
+  de 2048 caractères est refusée avant d'être résolue.
+
+## 0.1.6-alpha - 2026-12-08
 
 ### Ajouté
 
