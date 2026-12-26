@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2a04ad5f8c47cf9f9fd6dddf74436cb0dca0bbae05c0aed1489ff8009befa11c -->
+<!-- phil-dev source-sha256=729da0ce509988b03a3fe98abb8209c892ce93d5c8c6214112620e2afb49dc56 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,16 @@
 Tous les changements notables de `phil/url` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2026-12-26
+
+### Modifié
+
+- `PublicSuffixList` lit sa liste presque trois fois plus vite — environ 2,6 ms au lieu de 7,4 ms pour 10 000 règles — :
+  une règle déjà sous sa forme ASCII, comme la plupart, ne passe plus par IDNA. Les règles lues sont les mêmes.
+- Des bancs d'essai de la liste des suffixes publics, de la détection d'un genre, et des liens qu'une page résout,
+  compare, marque pour une campagne ou vérifie avant une redirection.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
 
 ## 0.3.0-alpha - 2026-12-18
 

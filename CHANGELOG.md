@@ -6,6 +6,16 @@ All notable changes to `phil/url` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-26
+
+### Changed
+
+- `PublicSuffixList` reads its list almost three times faster — some 2.6 ms instead of 7.4 ms for 10,000 rules —: a rule
+  already in its ASCII form, as most are, no longer goes through IDNA. The rules read are the same.
+- Benchmarks of the public suffix list, of the detection of a kind, and of the links a page resolves, compares, tags or
+  checks before a redirect.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
 ## 0.3.0-alpha - 2026-12-18
 
 ### Added
