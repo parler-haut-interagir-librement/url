@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=729da0ce509988b03a3fe98abb8209c892ce93d5c8c6214112620e2afb49dc56 -->
+<!-- phil-dev source-sha256=5af6de066b3006f967ccdc54e3bacb112abc1e8d1363168d7c8818159504033a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `phil/url` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.2-alpha - 2027-01-01
+
+### Corrigé
+
+- `ShownAddress::in()` masque en entier une adresse qui contient une apostrophe, comme
+  `https://example.com/l'agenda?key=…` : elle s'y arrêtait, et laissait la suite, une clé comprise, dans le message ou
+  le journal.
 
 ## 0.3.1-alpha - 2026-12-26
 
